@@ -90,8 +90,9 @@ the tail or an unrecovered stall).
 
 ## Transcription
 
-Built in, on-device, automatic. The default engine is **Parakeet TDT 0.6B v2**
-(English) via [FluidAudio](https://github.com/FluidInference/FluidAudio)'s
+Built in, on-device, automatic. The default engine is **Parakeet TDT 0.6B v3**
+(multilingual — 25 European languages incl. English and Portuguese, language
+auto-detected) via [FluidAudio](https://github.com/FluidInference/FluidAudio)'s
 Core ML port — roughly 20 seconds per hour of audio on Apple Silicon. Models
 (~600 MB) download once on first transcription; `quill doctor` tells you
 whether they're already cached so you're never downloading after an important
@@ -160,7 +161,8 @@ quill install --uninstall
   per-process picker if it bothers you).
 - If recordings come out silent, check System Settings → Privacy & Security →
   Screen & System Audio Recording.
-- Parakeet v2 is English-only. Other languages will come with the Whisper
-  engine.
+- Parakeet v3 covers 25 European languages only. Others (e.g. Chinese) will
+  come with the Whisper engine. Upgrading from a v2 build re-downloads the
+  models (~600 MB); the old v2 cache can be deleted.
 - The binary embeds its Info.plist (`__TEXT,__info_plist`) so TCC can
   attribute permissions to quill itself when running as a LaunchAgent.
