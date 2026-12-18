@@ -24,7 +24,7 @@ final class MicRecorder: TrackRecorder, @unchecked Sendable {
         case alreadyRecording
         case engineStartFailed(Error)
         case fileCreationFailed(Error)
-        case formatUnsupported(AVAudioFormat)
+        case formatUnsupported(String)
 
         var description: String {
             switch self {
@@ -122,7 +122,7 @@ final class MicRecorder: TrackRecorder, @unchecked Sendable {
                 interleaved: false
             )
         else {
-            throw RecorderError.formatUnsupported(inputFormat)
+            throw RecorderError.formatUnsupported(inputFormat.description)
         }
 
         let settings: [String: Any] = [
@@ -310,7 +310,7 @@ final class MicRecorder: TrackRecorder, @unchecked Sendable {
         onEvent: @escaping @Sendable (RecorderEvent) -> Void
     ) throws {
         guard let converter = AVAudioConverter(from: inputFormat, to: monoFormat) else {
-            throw RecorderError.formatUnsupported(inputFormat)
+            throw RecorderError.formatUnsupported(inputFormat.description)
         }
         input.installTap(onBus: 0, bufferSize: 4096, format: inputFormat) { buffer, when in
             guard
